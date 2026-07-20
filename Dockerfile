@@ -1,12 +1,13 @@
 FROM php:8.4-cli
 
-# Install system dependencies
+# Install system dependencies and PostgreSQL
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
     libzip-dev \
     zip \
-    && docker-php-ext-install zip
+    libpq-dev \
+    && docker-php-ext-install zip pdo pdo_pgsql
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
